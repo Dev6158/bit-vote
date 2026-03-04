@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Bit-Vote</title>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+/* Background */
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background-image:url("parliament.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+}
+
+/* Dark cinematic overlay */
+
+body::before{
+
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.55);
+
+}
+
+/* Main glass card */
+
+.container{
+
+position:relative;
+z-index:2;
+
+width:420px;
+
+padding:40px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+
+color:white;
+
+text-align:center;
+
+transition:all 0.4s ease;
+
+}
+
+/* Floating hover effect */
+
+.container:hover{
+
+transform:translateY(-6px);
+
+}
+
+/* Title */
+
+h1{
+
+font-size:34px;
+font-weight:600;
+margin-bottom:6px;
+
+}
+
+/* Subtitle */
+
+.subtitle{
+
+font-size:14px;
+opacity:0.8;
+margin-bottom:20px;
+letter-spacing:1px;
+
+}
+
+/* Section titles */
+
+h3{
+
+margin-top:25px;
+margin-bottom:10px;
+font-weight:500;
+
+}
+
+/* Apple-style buttons */
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:12px;
+
+background:rgba(255,255,255,0.15);
+
+color:white;
+
+font-size:15px;
+
+cursor:pointer;
+
+transition:all 0.25s ease;
+
+backdrop-filter:blur(10px);
+
+}
+
+/* Button hover */
+
+button:hover{
+
+background:white;
+color:black;
+
+transform:scale(1.03);
+
+}
+
+/* Results panel */
+
+.results{
+
+margin-top:20px;
+
+padding:12px;
+
+border-radius:10px;
+
+background:rgba(255,255,255,0.1);
+
+min-height:40px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bit-Vote</h1>
+<p class="subtitle">Secure Blockchain Voting</p>
+
+<button onclick="connectWallet()">Connect Wallet</button>
+
+<h3>Candidates</h3>
+
+<button onclick="vote(0)">Vote Alice</button>
+<button onclick="vote(1)">Vote Bob</button>
+<button onclick="vote(2)">Vote Charlie</button>
+
+<h3>Results</h3>
+
+<button onclick="getResults()">View Results</button>
+
+<div class="results">
+<p id="results"></p>
+</div>
+
+</div>
+
+</body>
+</html>
