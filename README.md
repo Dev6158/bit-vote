@@ -1,57 +1,82 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# Bit-Vote
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+Bit-Vote is a blockchain-based voting system built using Solidity and Hardhat that demonstrates how decentralized ledgers can provide transparency and tamper resistance in digital elections.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Problem Statement
 
-## Project Overview
+Traditional digital voting systems rely on centralized databases which are vulnerable to manipulation, unauthorized access, and single points of failure.
 
-This example project includes:
+Bit-Vote explores how blockchain can provide:
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+- Immutable vote records
+- Transparent result verification
+- Protection against vote tampering
 
-## Usage
+## Key Features
 
-### Running Tests
+- Voter registration and eligibility verification
+- One-person-one-vote enforcement
+- Election creation by admin
+- Transparent vote tallying
+- Immutable vote records
 
-To run all the tests in the project, execute the following command:
+## Architecture
 
-```shell
-npx hardhat test
-```
+User Wallet (Metamask)
+        |
+Frontend (React + Ethers.js)
+        |
+Smart Contract (Solidity)
+        |
+Local Blockchain (Hardhat)
 
-You can also selectively run the Solidity or `mocha` tests:
+## Tech Stack
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+- Solidity
+- Hardhat
+- Ethers.js
+- Node.js
+- React (optional frontend)
 
-### Make a deployment to Sepolia
+## How to Run Locally
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+1. Clone the repository
 
-To run the deployment to a local chain:
+git clone https://github.com/Dev6158/bit-vote.git
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+2. Install dependencies
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+npm install
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+3. Start local blockchain
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+npx hardhat node
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+4. Deploy contract
 
-After setting the variable, you can run the deployment with the Sepolia network:
+npx hardhat run scripts/deploy.js --network localhost
 
-```shell
+5. Run frontend
+
+npm start
+
+## Security Considerations
+
+- Each address can vote only once
+- Votes are permanently recorded on-chain
+- Smart contract logic prevents vote modification
+
+## Limitations
+
+- Does not solve voter identity verification
+- Does not prevent vote buying or coercion
+- Gas costs make large-scale elections expensive
+
+## Future Improvements
+
+- Zero Knowledge voting
+- Identity verification layer
+- Layer-2 scaling
+
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
